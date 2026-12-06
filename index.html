@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вітаю з днем святого Миколая</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Playfair+Display:wght@600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Playfair Display',Georgia,serif;background:linear-gradient(160deg,#ffb4a2,#ff8f7a 45%,#e56b6f);color:#fff;-webkit-tap-highlight-color:transparent}
+#scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transition:transform 2.6s cubic-bezier(.4,0,.2,1);transform-origin:50% 55%}
+#glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,236,224,.65),transparent 70%)}
+#nick{position:relative;height:min(62vh,440px);opacity:0;transform:translateY(30px) scale(.3);transition:transform 3s ease-out,opacity 1.5s,filter 1s}
+#nick.walk{opacity:1;transform:translateY(0) scale(1)}
+#nick.walk svg{animation:bob .6s ease-in-out infinite}
+#nick.stop svg{animation:none}
+#nick.gone{opacity:0;transition:opacity 1.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#nick svg{height:100%;width:auto;display:block}
+#arm{transform-origin:128px 150px;transition:transform .5s}
+#nick.throw #arm{transform:rotate(-120deg)}
+#title{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:clamp(2rem,8vw,4.2rem);line-height:1.2;text-shadow:0 3px 18px rgba(160,50,50,.45);opacity:0;animation:tin 1.6s .3s forwards;transition:opacity 1s;z-index:5;pointer-events:none}
+@keyframes tin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+#title.out{animation:none;opacity:0}
+#envWrap{position:fixed;left:50%;top:50%;width:min(80vw,340px);aspect-ratio:3/2;margin:0;opacity:0;transform:translate(-50%,-50%);cursor:pointer;z-index:6;perspective:800px;transition:opacity .8s}
+#envWrap.done{pointer-events:none;opacity:0}
+.env{position:absolute;inset:0;animation:float 2.8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env div{position:absolute}
+.back{inset:0;background:#d9534f;border-radius:8px;box-shadow:0 20px 40px rgba(120,30,30,.4)}
+.lft{inset:0;background:#ec6f66;clip-path:polygon(0 0,50% 55%,0 100%);border-radius:8px}
+.rgt{inset:0;background:#ec6f66;clip-path:polygon(100% 0,50% 55%,100% 100%);border-radius:8px}
+.btm{inset:0;background:#f4877c;clip-path:polygon(0 100%,50% 45%,100% 100%);border-radius:8px}
+.flap{left:0;top:0;width:100%;height:58%;background:#f79a8e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.seal{left:50%;top:44%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffe3d6;color:#d9534f;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:opacity .4s}
+#envWrap.open .flap{transform:rotateX(180deg)}
+#envWrap.open .seal{opacity:0}
+#hint{position:fixed;left:0;right:0;bottom:12vh;text-align:center;font-family:'Marck Script',cursive;font-size:clamp(1.8rem,6vw,2.6rem);opacity:0;transition:opacity 1s;pointer-events:none;z-index:7;text-shadow:0 2px 10px rgba(140,40,40,.5)}
+#hint.show{opacity:1;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#letter{position:fixed;left:50%;top:50%;width:min(92vw,540px);max-height:88vh;overflow:auto;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:linear-gradient(#fff9f4,#ffeadf);color:#9a3b36;border:3px solid #f4877c;border-radius:14px;padding:clamp(22px,5vw,38px);box-shadow:0 25px 60px rgba(120,30,30,.45);font-family:'Marck Script',cursive;font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.45;text-align:center;transition:all 1s cubic-bezier(.2,.9,.3,1.1);z-index:8}
+#letter.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#letter span{opacity:0;transition:opacity 1.2s;display:inline}
+#letter span.v{opacity:1}
+#letter .end{display:block;margin-top:14px;font-size:1.2em;color:#d9534f}
+.p{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite;opacity:.8;z-index:1}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="scene"><div id="glow"></div>
+<div id="nick">
+<svg viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg">
+<path d="M38 320 L58 140 Q100 118 142 140 L162 320 Z" fill="#e8604f"/>
+<path d="M82 135 L90 320 L110 320 L118 135 Q100 142 82 135Z" fill="#ffd27a"/>
+<path d="M38 320 L162 320 L160 306 L40 306Z" fill="#ffd27a"/>
+<path d="M62 138 Q100 168 138 138 L142 156 Q100 188 58 156Z" fill="#fff0e6"/>
+<g id="arm"><path d="M128 146 L168 215 L150 225 L118 160Z" fill="#d9534f"/><circle cx="160" cy="222" r="11" fill="#ffd9c2"/></g>
+<path d="M72 146 L40 215 L58 225 L84 160Z" fill="#d9534f"/><circle cx="48" cy="222" r="11" fill="#ffd9c2"/>
+<rect x="22" y="70" width="5" height="250" rx="2" fill="#c98b3d"/><circle cx="24" cy="66" r="9" fill="none" stroke="#c98b3d" stroke-width="5"/>
+<circle cx="100" cy="96" r="30" fill="#ffd9c2"/>
+<path d="M70 98 Q68 160 100 172 Q132 160 130 98 Q118 120 100 118 Q82 120 70 98Z" fill="#fff"/>
+<path d="M84 108 Q100 100 116 108 Q100 118 84 108Z" fill="#f5f5f5"/>
+<circle cx="88" cy="92" r="3" fill="#5b3a35"/><circle cx="112" cy="92" r="3" fill="#5b3a35"/>
+<circle cx="82" cy="102" r="5" fill="#ff9a8b" opacity=".6"/><circle cx="118" cy="102" r="5" fill="#ff9a8b" opacity=".6"/>
+<path d="M68 76 L100 8 L132 76 Q100 66 68 76Z" fill="#fff0e6" stroke="#ffd27a" stroke-width="4"/>
+<rect x="66" y="72" width="68" height="10" rx="4" fill="#ffd27a"/>
+<path d="M100 22 V54 M86 36 H114" stroke="#e8604f" stroke-width="6" stroke-linecap="round"/>
+</svg></div></div>
+
+<div id="title">Вітаю з днем<br>святого Миколая</div>
+<div id="envWrap" aria-label="Конверт"><div class="env"><div class="back"></div><div class="lft"></div><div class="rgt"></div><div class="btm"></div><div class="flap"></div><div class="seal">♥</div></div></div>
+<div id="hint">Натисни на конверт</div>
+<div id="letter"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var lines=[
+"Йоімія, дед чи бабка, я вже заплутався, хто ти там. ",
+"Невже ти думав, що тебе привітання обійде стороною? ",
+"Ні, ти дійсно дуже цікава людина. ",
+"З тобою, на відміну від інших людей 20+, дуже легко знайти спільну мову, і взагалі з тобою тупо на чілі. ",
+"Я б хотів з тобою потоваришувати і дізнатися тебе краще, тому нехай це скромне привітання закріпить нашу дружбу. "];
+var L=$('letter');
+L.innerHTML=lines.map(function(t){return '<span>'+t+'</span>'}).join('')+'<span class="end">Вітаю зі святим Миколаєм!!!!♥️</span>';
+var hintTimer,opened=false;
+// falling petals
+var em=['❄','♥','✦','❀'],cols=['#fff','#ffd9cf','#ffe9a8'];
+for(var i=0;i<26;i++){var p=document.createElement('div');p.className='p';p.textContent=em[i%4];
+p.style.left=Math.random()*100+'vw';p.style.fontSize=(10+Math.random()*16)+'px';p.style.color=cols[i%3];
+p.style.animationDuration=(7+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(p)}
+
+async function intro(){
+  await wait(3600); $('title').classList.add('out');
+  await wait(1000); $('nick').classList.add('walk');
+  await wait(3300); $('nick').classList.add('stop');
+  await wait(300); $('nick').classList.add('throw');
+  $('scene').style.transform='scale(1.5)';
+  await wait(500);
+  var c='translate(-50%,-50%) ';
+  var w=$('envWrap');w.style.opacity=1;
+  w.animate([
+    {transform:c+'translate(10vw,2vh) scale(.1) rotate(-30deg)',opacity:0},
+    {transform:c+'translate(4vw,-24vh) scale(.6) rotate(200deg)',opacity:1,offset:.5},
+    {transform:c+'scale(1) rotate(360deg)',opacity:1}
+  ],{duration:1600,easing:'ease-out'});
+  w.style.transform=c+'scale(1)';
+  await wait(1700);
+  $('nick').classList.add('gone');
+  hintTimer=setTimeout(function(){if(!opened)$('hint').classList.add('show')},40000);
+}
+$('envWrap').addEventListener('click',async function(){
+  if(opened)return; opened=true; clearTimeout(hintTimer);
+  $('hint').classList.remove('show');
+  var w=$('envWrap'); w.classList.add('open');
+  await wait(900); w.classList.add('done');
+  L.classList.add('show');
+  await wait(900);
+  var s=L.querySelectorAll('span');
+  for(var i=0;i<s.length;i++){s[i].classList.add('v');await wait(1700)}
+});
+intro();
+</script>
+</body>
+</html># Mikolaidlyyoi
